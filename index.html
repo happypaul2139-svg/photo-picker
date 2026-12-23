@@ -1,0 +1,556 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光相册助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#232e2c;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:0;border-radius:10px;background:#fff;padding:10px 15px;white-space:nowrap}button:disabled{opacity:.46;cursor:default}button:not(:disabled):hover{filter:brightness(.93)}header,nav,footer,.row,.brand,.info,.tools{display:flex;align-items:center;gap:12px}header,nav,footer{justify-content:space-between}header{background:#162f2b;color:white;padding:16px 4vw;position:sticky;top:0;z-index:4}.brand{font-size:21px;font-weight:600;letter-spacing:2px}.brand svg{color:#f2c488}.info{gap:22px}.info strong{font:32px Georgia;color:#ffda9e;margin-left:6px}.info small{color:#b8d1cb;font-size:14px;flex:0 0 auto}main{width:92%;max-width:1700px;margin:auto}nav{margin:16px 0;flex-wrap:wrap}nav b{font-size:17px}nav small{color:#6c736f}.tools{gap:7px;flex-wrap:wrap}.tools>*{border:1px solid #e2e3dc}#foldBurst.active{background:#e3f2eb;color:#145645;border-color:#9cc9b7}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #10282209;position:relative;display:flex;flex-direction:column}.card.burst-card{box-shadow:0 4px 0 -1px #fff,0 4px 0 #d5dcd7,0 8px 0 -2px #f2f4f1,0 8px 0 -1px #c8d1cb,0 10px 20px #10282214}.pic{padding:0;display:block;width:100%;border-radius:0;position:relative;height:clamp(165px,calc((100dvh - 385px)/2),440px);background:#202524;overflow:hidden;cursor:zoom-in}.burst-card .pic{cursor:pointer}.pic:before{content:'';position:absolute;inset:-25px;background:var(--photo) center/cover;filter:blur(21px) brightness(.57)}.pic img{width:100%;height:100%;object-fit:contain;position:relative}.meta{display:flex;align-items:center;padding:10px 14px;gap:10px;cursor:pointer;min-height:44px}.meta span{margin-left:auto;color:#76817c;font-size:12px}.meta input{accent-color:#106754;width:19px;height:19px;margin:0;cursor:pointer}.burst-meta{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px;cursor:pointer;min-height:44px;background:#f7faf8}.burst-meta:hover{background:#eaf4ef}.burst-action{color:#155d4c;font-weight:600;font-size:13px}.burst-action.has-done{color:#05824b}.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 14px 11px;font-size:12px;color:#51655e}.pill{background:#eff3f0;color:#2e4a41;padding:2px 8px;border-radius:999px;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill.cat-camera{background:#e4f2eb;color:#145645}.pill.cat-shot{background:#f3ecf7;color:#5d3478}.pill.cat-web{background:#e9f0fa;color:#254c82}.pill.cat-other{background:#f2f0ea;color:#625a48}.pill.rec{background:#fef3da;color:#8c5812;font-weight:600}.chosen{outline:3px solid #247b64}.chosen .meta{background:#e3f2eb}.badge{position:absolute;top:12px;right:12px;padding:7px 11px;background:#115946;color:white;border-radius:20px;font-size:12px;pointer-events:none;z-index:2}.burst-pill{position:absolute;top:12px;left:12px;padding:6px 11px;background:#162f2bd9;color:#ffda9e;border-radius:20px;font-size:12px;font-weight:600;pointer-events:none;z-index:2;backdrop-filter:blur(4px)}.rec-pill{position:absolute;top:12px;left:12px;padding:5px 10px;background:#9a6012e6;color:#fff7e6;border-radius:20px;font-size:11px;font-weight:600;pointer-events:none;z-index:2}.done{background:#05824b}.error{background:#9c3c28;max-width:88%}.sending,.queued{background:#193e4d}.sending:before,.queued:before{display:inline-block;content:'';width:11px;height:11px;border:2px solid #ffffff60;border-top-color:white;border-radius:50%;animation:spin .75s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}footer{padding:16px 0 24px;color:#626e69}footer input{width:65px;border:1px solid #dadfd9;border-radius:8px;padding:9px;text-align:center}footer .row button{background:#25453d;color:white}#empty{padding:15vh 0;text-align:center;color:#75847f}dialog{border:0;padding:0}#viewer{width:100vw;height:100dvh;max-width:none;max-height:none;background:#101414;color:white}#viewer[open]{display:flex;flex-direction:column}#viewer .row{padding:12px 3vw;justify-content:space-between}#viewer button{background:#ffffff20}#large{min-height:0;flex:1;display:flex;justify-content:center;overflow:auto}#large img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}#large.zoom{display:block}#large.zoom img{width:auto;height:auto;cursor:zoom-out}#toggle{background:#f2c488;color:#19362d}#msg{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#172f2c;color:white;padding:13px 20px;border-radius:12px;z-index:20}#msg:empty{display:none}
+#progress:empty{display:none}#uploaded{color:#94e4ba}
+#cancelAll{color:white;background:transparent;border:1px solid #ffffff66;padding:7px 10px}.badge.queued,.badge.sending,.badge.done{pointer-events:auto;cursor:pointer}.stopping,.commit{background:#445564}.stopping:before,.commit:before{content:"… ";}
+.badge:disabled{opacity:1}#cancelAll:disabled{opacity:1;color:#bfcdc9;border-color:#ffffff42}#cancelAll:not(:disabled){color:#28231a;background:#f2c488}
+.removing{background:#744832}[hidden]{display:none!important}
+#setup,#bar{width:min(1120px,92%);margin:auto}.hero,.actions,#bar,.field{display:flex;align-items:center;justify-content:space-between;gap:10px}.hero{padding:7vh 0 4vh}.eyebrow,em{color:#96632e;font-size:12px;letter-spacing:2px;font-weight:bold}h1{font:600 clamp(30px,4vw,54px) Georgia,serif;margin:18px 0}p{line-height:1.8;color:#64736c;margin:12px 0}.settings{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.settings section{padding:26px;background:#fff;border-radius:20px;min-width:0;border:1px solid #ebe8df}h2{font-size:20px;margin:12px 0 22px}.settings input,.settings select{width:100%;min-width:0;background:#f6f6f2;border:1px solid #e6e6df;padding:13px 10px;border-radius:10px;margin-bottom:10px}.settings button,#settings{background:#e0ede6;color:#175044}.field button{margin-bottom:10px}.actions{margin:25px 0;flex-wrap:wrap}#scan{background:#175347;color:white;padding:15px 26px}#tip{flex:1}#bar{padding:12px 0;border-bottom:1px solid #d9ded8;width:92%;flex-wrap:wrap}#destText{flex:1;overflow-wrap:anywhere}#scanInfo{color:#49615a;font-size:13px}.art{position:relative;width:240px;height:150px;margin-right:30px}.art i{position:absolute;width:124px;height:143px;background:linear-gradient(148deg,transparent 55%,#164338 56%),linear-gradient(32deg,#67947b 43%,transparent 44%),radial-gradient(circle at 62% 29%,#f3be72 12%,transparent 13%),#d3e4de;border:7px solid white;border-bottom-width:20px;box-shadow:0 8px 25px #27332520;transform:rotate(-15deg);left:12px}.art i:nth-child(2){left:110px;transform:rotate(16deg);filter:sepia(.5)}.art i:last-child{left:64px;top:-10px;transform:rotate(3deg)}#filename{overflow-wrap:anywhere}
+#picker{width:min(660px,94vw);height:min(580px,90dvh);margin:auto;color:#193a33;background:#fafaf7;border-radius:18px;padding:20px;gap:12px;overflow:auto}#picker[open]{display:flex;flex-direction:column}#picker::backdrop,#burstModal::backdrop{background:#10292388}#picker h2{margin:0}#picker button{color:#183c34;background:#e5eee9;padding:9px 12px}#picker .strip{display:flex;gap:6px;flex-wrap:wrap}#picker input{flex:1;min-width:100px;padding:10px;border:1px solid #ccd6d0;border-radius:9px}#picker #dirs{overflow:auto;min-height:90px;flex:1;background:white;border-radius:10px}#dirs button{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;background:white;border-bottom:1px solid #efefeb}#dirs button:before{content:'▸';color:#99713e;margin-right:10px}#picker #accept{background:#175347;color:white}#picker #current{overflow-wrap:anywhere;font-size:13px}#picker #fail{color:#963e2a}#picker #fail:empty{display:none}
+#remoteHint,#remotePath{font-size:13px;line-height:1.65;color:#546b62}#remotePath{background:#eaf2ec;padding:10px;border-radius:9px;margin-top:8px;overflow-wrap:anywhere;color:#164f41}#remote{margin-top:7px}#panState{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;font-size:13px;margin:10px 0;background:#f2f3ef;color:#546b62}#panState.ok{background:#e3f3eb;color:#0e6447;font-weight:600}#panState.warn{background:#fdf0e8;color:#9c3c28}#panBtns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#logoutPan{background:transparent;color:#93412c;border:1px solid #e3c8c0}
+#copyBox{background:#fff;border:1px solid #dfe6e1;border-radius:16px;padding:16px 20px;margin:18px 0 0;box-shadow:0 4px 16px #1028220c}#copyTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}#copyLabel{font-weight:600;color:#163c33;font-size:15px}#copyPct{font:600 20px Georgia,serif;color:#175347}#copyTrack{height:11px;border-radius:999px;background:#e5ece8;overflow:hidden}#copyFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#175347,#2d8b6f);transition:width .25s ease}#copyMeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:#536a62}#copyFile{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7a8983}
+#burstModal{width:min(1180px,95vw);height:min(86dvh,880px);max-width:none;max-height:none;margin:auto;background:#f6f5f0;color:#232e2c;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px #091b1745}#burstModal[open]{display:flex;flex-direction:column}#burstHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:#162f2b;color:white;flex-wrap:wrap}#burstTitle{font-size:18px;font-weight:600}#burstSub{font-size:13px;color:#b8d1cb;margin-top:3px}#burstActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#burstActions button{padding:8px 14px;background:#ffffff22;color:white}#burstPickBest{background:#f2c488!important;color:#1a332b!important;font-weight:600}#burstGrid{flex:1;overflow:auto;padding:18px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}#burstGrid .pic{height:240px}
+@media(max-width:960px){#grid,#burstGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pic{height:26vw}header .brand{display:none}header .info{width:100%;justify-content:space-between;flex-wrap:wrap}}
+@media(max-width:850px){.settings{grid-template-columns:1fr}.art{display:none}.hero{padding:24px 0}.settings section{padding:16px}h2{margin:5px 0 12px}}
+@media(max-width:650px){header{padding:10px 4%;gap:6px;flex-wrap:wrap}.info{font-size:13px;gap:8px}.info strong{font-size:24px}.info small{font-size:12px}.row{gap:6px}.tools>*{padding:8px 7px;font-size:12px}#grid,#burstGrid{gap:10px}#burstGrid{grid-template-columns:1fr}.pic{height:37vw}.meta,.burst-meta{gap:5px;flex-wrap:wrap;padding:8px 10px}.badge,.burst-pill,.rec-pill{font-size:11px;padding:5px 8px}footer{justify-content:center}footer small{display:none}}
+</style>
+<header><div class="brand"><svg width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="7"/><circle cx="21" cy="11" r="3"/><path d="m4 23 8-10 6 8 4-4 6 7"/></svg>拾光相册助手</div><div class="info"><div>已选<strong id="count">0</strong> 张</div><div>已同步<strong id="uploaded">0</strong> 张</div><small id="progress"></small><button id="cancelAll" disabled>取消全部同步（0）</button></div></header>
+<section id="setup">
+<div class="hero"><div><div class="eyebrow">拾光相册助手　 /　 PHOTO SELECTION</div>
+<h1>把想留下的，选出来。</h1><p>按拍摄时间、地域与类目翻看，自动识别并折叠连拍组，勾选后自动保存原图。全流程本机离线分析，源文件始终留在原处。</p></div>
+<div class="art" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="settings">
+<section><em>01</em><h2>从哪里读取</h2>
+<select id="input" aria-label="照片来源"><option value="folder">电脑照片目录</option><option value="iphone">iPhone · USB 直读</option><option value="icopy">iPhone · 先复制全部原图</option><option value="usb">安卓手机 · USB 直读</option><option value="copy">安卓手机 · 先复制全部原图</option></select>
+<div class="field" id="sourceLine"><input id="source" placeholder="选择原图所在文件夹"><button data-for="source">浏览</button></div>
+<div class="field" id="archiveLine" hidden><input id="archive" placeholder="原图存放目录（支持断点续拷与增量导入）"><button data-for="archive">浏览</button></div><p id="ioshelp" hidden>用数据线连接一台 iPhone，解锁并信任电脑。建议在照片设置中选择「保留原片」。支持 HEIC 和实况照片的静态图，不含视频。<br>请先下载 iCloud 中的原片。推荐「先复制全部原图」，后续重插可增量导入并拔线选片。</p><p id="usbhelp" hidden>安装 ADB，连接一台安卓手机，解锁并允许 USB 调试。推荐「先复制全部原图」，支持断点续拷与增量导入。</p>
+<input id="year" type="number" placeholder="年份（留空查看全部）" min="1900" max="2100">
+<p>自动根据原始图片 EXIF 与文件信息区分相机实拍、截图与网络图片，离线匹配拍摄地域并折叠连拍。</p>
+</section>
+<section><em>02</em><h2>选中后保存到</h2>
+<select id="output" aria-label="同步目标"><option value="local">本地指定目录</option><option value="pan">百度网盘</option></select>
+<div class="field" id="destLine"><input id="dest" placeholder="独立的精选文件夹"><button data-for="dest">浏览</button></div>
+<div id="panbox" hidden><div id="panState" role="status">正在检查百度网盘连接状态…</div><label for="remote">网盘子文件夹</label>
+<input id="remote" value="精选照片" placeholder="例如 2026 或 2026/旅行" aria-describedby="remoteHint remotePath">
+<div id="remoteHint">只填应用目录下的文件夹名，如 2026。多级目录用 / 分隔，无需填写应用名称。同步时自动创建。</div>
+<div id="remotePath" aria-live="polite"></div><p id="panSetupHelp">在弹窗中填写应用名称、AK、SK 和回调地址。请在<a href="https://pan.baidu.com/union/" target="_blank" rel="noopener noreferrer">百度网盘开放平台</a>保存同一回调地址。</p>
+<div id="panBtns"><button id="login">连接百度网盘</button><button id="logoutPan" hidden>断开连接</button></div></div>
+<p>每次勾选后 3 秒自动同步原图到当前目标，保留原有位置与拍摄信息，不覆盖同名文件。</p>
+</section></div>
+<div id="copyBox" hidden role="region" aria-label="处理进度"><div id="copyTop"><span id="copyLabel">正在处理…</span><span id="copyPct">0%</span></div><div id="copyTrack"><div id="copyFill"></div></div><div id="copyMeta"><span id="copyStats"></span><span id="copyFile"></span></div></div>
+<div class="actions"><span id="tip">请选择来源和保存位置</span><button id="stop" hidden>停止处理</button><button id="resume" hidden>继续上次选片</button><button id="scan">开始选片 →</button></div>
+</section>
+<div id="bar" hidden><button id="settings">设置与重新扫描</button><span id="destText"></span><span id="scanInfo"></span></div>
+<main hidden><nav><div class="row"><b>选片浏览</b><small id="total"></small></div><div class="tools"><select id="cat" aria-label="图片类目"><option value="">全部类目</option></select><select id="place" aria-label="拍摄地域" title="根据照片 EXIF GPS 离线估算地域"><option value="">全部地域</option></select><select id="month" aria-label="月份"><option value="">全部月份</option></select><select id="filter" aria-label="状态"><option value="">全部状态</option><option value="burst">仅看连拍</option><option value="busy">正在同步</option><option value="done">已同步</option><option value="error">同步失败</option><option value="left">未同步</option></select><button id="foldBurst" class="active" aria-pressed="true" title="自动将连续拍摄的相似照片折叠为一组">✓ 折叠连拍</button><button id="all">全选本页</button></div></nav>
+<div id="grid"></div><div id="empty" hidden>这里暂时没有符合条件的照片</div>
+<footer><small>勾选后 3 秒同步 · 不覆盖同名文件</small><div class="row"><button id="prev">← 上一页</button><input type="number" min="1" id="page" aria-label="跳转页码"><span id="pages"></span><button id="next">下一页 →</button></div><small>← → 翻页　点击照片放大 / 连拍点开挑片</small></footer></main>
+<dialog id="burstModal" aria-labelledby="burstTitle">
+<div id="burstHead"><div><div id="burstTitle"></div><div id="burstSub"></div></div><div id="burstActions"><button id="burstPickBest">仅选推荐图</button><button id="burstPickAll">全选本组</button><button id="burstClose">关闭 ✕</button></div></div>
+<div id="burstGrid"></div>
+</dialog>
+<dialog id="viewer"><div class="row"><span id="filename"></span><button id="close">关闭 ✕</button></div><div id="large"><img id="big" alt="正在加载原图"></div><div class="row"><button id="back">← 上一张</button><button id="toggle">选择</button><button id="forward">下一张 →</button></div></dialog>
+<div id="msg" role="status"></div>
+<dialog id="picker" aria-labelledby="pickerTitle"><h2 id="pickerTitle">选择文件夹</h2>
+<div id="places" class="strip"></div>
+<div class="strip"><button id="up">上一级</button><input id="locationBox" aria-label="目录路径"><button id="go">前往</button></div>
+<div id="dirs"></div><div id="fail" role="alert"></div><div id="current"></div>
+<div class="strip" style="justify-content:flex-end"><button id="newdir">新建子目录</button><button id="dismiss">取消</button><button id="accept">选择此文件夹</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), dlg=$('viewer'), burstDlg=$('burstModal'), grid=$('grid'), main=document.querySelector('main');
+let session='', watch=0, metaRev='', foldBurst=true, activeBurstId=null, viewerPool=[];
+const reloadView=performance.getEntriesByType('navigation')[0]?.type==='reload'?history.state?.picker:null;
+const controls=['cat','place','month','filter'];
+const catOrder={'相机实拍':1,'截图':2,'网络图片':3,'其他图片':4};
+const catClass={'相机实拍':'cat-camera','截图':'cat-shot','网络图片':'cat-web','其他图片':'cat-other'};
+function rememberView(){
+ if(main.hidden||!session)return;
+ history.replaceState({picker:{session,page,foldBurst,values:Object.fromEntries(controls.map(k=>[k,$(k).value]))}},'');
+}
+async function post(path,obj){
+ const v=await api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+ if(v.problem)throw Error(v.problem);return v
+}
+let appName='应用名称', panConnected=false;
+async function checkPan(){
+ try{
+  const st=await api('/pan');
+  panConnected=!!st.connected;
+  appName=st.connected&&st.app?st.app:'应用名称';
+  const el=$('panState');
+  if(st.connected){
+   el.className='ok';
+   el.textContent='✓ 已连接百度网盘 · '+st.app+(st.renewable?'（自动续期）':'');
+   $('login').textContent='重新连接';
+   $('logoutPan').hidden=false;
+   $('panSetupHelp').hidden=true;
+  }else if(st.expired){
+   el.className='warn';
+   el.textContent='百度网盘授权已过期，请重新连接';
+   $('login').textContent='重新连接百度网盘';
+   $('logoutPan').hidden=false;
+   $('panSetupHelp').hidden=false;
+  }else{
+   el.className='';
+   el.textContent='尚未连接百度网盘（连接一次后下次自动记住）';
+   $('login').textContent='连接百度网盘';
+   $('logoutPan').hidden=true;
+   $('panSetupHelp').hidden=false;
+  }
+  remotePreview();
+ }catch{}
+}
+$('logoutPan').onclick=async()=>{
+ if(!confirm('断开本机已保存的百度网盘授权？已同步到网盘的文件不受影响。'))return;
+ try{await post('/pan',{action:'logout'});await checkPan();$('tip').textContent='已断开百度网盘连接'}
+ catch(e){alert(e.message)}
+};
+function remotePreview(){
+ const name=$('remote').value.trim();
+ const invalid=!name||name.split('/').some(v=>!v||v.startsWith('.')||v!==v.trim())||name.includes(String.fromCharCode(92));
+ $('remote').setCustomValidity(invalid?'请填写子文件夹名，如 2026 或 2026/旅行':'');
+ $('remotePath').textContent=invalid?'请填写子文件夹名，如 2026 或 2026/旅行':(panConnected&&appName!=='应用名称'?'保存位置':'路径示例')+' · 我的应用数据 / '+appName+' / '+name.split('/').join(' / ');
+}
+$('remote').oninput=()=>{remotePreview();const v=$('remote').value.trim();if(v)localStorage.shiguangRemote=v};
+if(localStorage.shiguangRemote)$('remote').value=localStorage.shiguangRemote;
+function options(){
+ remotePreview();
+ const isCopy=['copy','icopy'].includes($('input').value);
+ $('archiveLine').hidden=!isCopy;$('sourceLine').hidden=$('input').value!=='folder';$('usbhelp').hidden=!['usb','copy'].includes($('input').value);$('ioshelp').hidden=!['iphone','icopy'].includes($('input').value);
+ if(isCopy&&!$('archive').value.trim()&&localStorage.shiguangArchive)$('archive').value=localStorage.shiguangArchive;
+ $('destLine').hidden=$('output').value==='pan';$('panbox').hidden=!$('destLine').hidden;
+ if(!$('panbox').hidden)checkPan();
+}
+for(let k of ['input','output'])$(k).onchange=options;
+let folderField,here,folderRev=0;
+function folderButton(title,path){
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>browse(path);return b
+}
+async function browse(path){
+ const id=++folderRev;
+ $('fail').textContent='';$('accept').disabled=$('newdir').disabled=true;
+ try{
+  const d=await post('/folder',{path});if(id!==folderRev)return;
+  here=d;$('locationBox').value=d.path;$('current').textContent='当前目录　'+d.path;
+  $('places').replaceChildren(...d.shortcuts.map(([n,p])=>folderButton(n,p)));
+  $('dirs').replaceChildren(...d.folders.map(n=>folderButton(n,d.path+(d.path.endsWith(d.sep)?'':d.sep)+n)));
+  if(!d.folders.length)$('dirs').textContent='没有子文件夹，可直接选择当前目录。';
+  $('dirs').scrollTop=0;$('up').disabled=d.parent===d.path;
+  $('accept').disabled=$('newdir').disabled=false;
+ }catch(e){if(id===folderRev)$('fail').textContent=e.message}
+}
+document.querySelectorAll('[data-for]').forEach(btn=>btn.onclick=()=>{
+ folderField=btn.dataset.for;here=null;
+ $('pickerTitle').textContent={source:'选择原图文件夹',archive:'选择手机原图存放目录',dest:'选择精选文件夹'}[folderField];
+ $('newdir').hidden=folderField==='source';
+ $('picker').showModal();browse($(folderField).value.trim());
+});
+$('up').onclick=()=>browse(here?.parent||'');
+$('go').onclick=()=>browse($('locationBox').value.trim());
+$('locationBox').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('locationBox').oninput=()=>{$('accept').disabled=$('newdir').disabled=true};
+$('dismiss').onclick=()=>$('picker').close();
+function chooseFolder(path){$(folderField).value=path;$('picker').close();$('tip').textContent='已选择 '+path}
+$('accept').onclick=()=>chooseFolder(here.path);
+$('newdir').onclick=()=>{
+ const n=prompt('子目录名称（开始选片时创建）','精选照片')?.trim();
+ if(!n)return;
+ if(n.includes('/')||n.includes(String.fromCharCode(92))||n==='.'||n==='..')return alert('请输入单个文件夹名称');
+ chooseFolder(here.path+(here.path.endsWith(here.sep)?'':here.sep)+n)
+};
+$('settings').onclick=()=>{history.replaceState(null,'');main.hidden=$('bar').hidden=true;$('setup').hidden=false;$('resume').hidden=false;window.scrollTo(0,0)};
+$('resume').onclick=()=>{page=Number(localStorage.shiguangPage)||1;monitor('resume')};
+$('stop').onclick=()=>post('/stop',{});
+$('login').onclick=()=>start('login');
+$('scan').onclick=()=>start('scan');
+async function start(action){
+ const o={action,session};
+ if(action==='scan'){
+  for(let k of ['input','source','year','output','dest'])o[k]=$(k).value;
+  if(o.input==='folder'&&!o.source.trim()){document.querySelector('[data-for=source]').click();return}
+  if(o.output==='local'&&!o.dest.trim()){document.querySelector('[data-for=dest]').click();return}
+  if(['copy','icopy'].includes(o.input)){
+   o.archive=$('archive').value.trim();
+   if(!o.archive)return alert('请选择原图存放目录');
+   localStorage.shiguangArchive=o.archive;
+   if(!confirm('把所选年份内支持的手机图片复制到电脑目录？已有照片会自动秒级跳过，仅复制新增照片（支持断点续拷）。手机原文件保留。'))return
+  }
+  if(o.output==='pan'){remotePreview();if(!$('remote').reportValidity())return;o.dest=$('remote').value.trim()}
+ }
+ try{await post('/setup',o);monitor(action)}catch(e){alert(e.message)}
+}
+function fmtBytes(n){
+ if(n>=1e9)return (n/1e9).toFixed(2)+' GB';
+ if(n>=1e6)return (n/1e6).toFixed(1)+' MB';
+ if(n>=1e3)return (n/1e3).toFixed(0)+' KB';
+ return n+' B';
+}
+function fmtEta(sec){
+ if(sec===null||sec===undefined)return '';
+ if(sec<=1)return '即将完成';
+ if(sec<60)return '约剩 '+sec+' 秒';
+ const m=Math.floor(sec/60),s=sec%60;
+ return '约剩 '+m+' 分'+(s?' '+s+' 秒':'');
+}
+function renderCopyProgress(pg){
+ if(!pg||!['copy','scan'].includes(pg.phase)){$('copyBox').hidden=true;return}
+ $('copyBox').hidden=false;
+ if(pg.phase==='scan'){
+  const pct=pg.total>0?Math.min(100,Math.round(pg.done*100/pg.total)):100;
+  $('copyPct').textContent=pct+'%';
+  $('copyFill').style.width=pct+'%';
+  $('copyLabel').textContent=pg.label||'正在扫描照片元信息…';
+  const stats=['已扫描 '+pg.done.toLocaleString()+' / '+pg.total.toLocaleString()+' 张'];
+  if(pg.located>0)stats.push('已定位 '+pg.located.toLocaleString()+' 张');
+  if(pg.cached>0)stats.push('缓存命中 '+pg.cached.toLocaleString()+' 张');
+  if(pg.speed>0)stats.push(pg.speed+' 张/秒');
+  const eta=fmtEta(pg.eta);if(eta)stats.push(eta);
+  $('copyStats').textContent=stats.join(' · ');
+  $('copyFile').textContent=pg.current?'当前：'+pg.current:'';
+  return;
+ }
+ const pct=pg.total_bytes>0?Math.min(100,Math.round(pg.done_bytes*100/pg.total_bytes)):(pg.total>0?Math.min(100,Math.round(pg.done*100/pg.total)):100);
+ $('copyPct').textContent=pct+'%';
+ $('copyFill').style.width=pct+'%';
+ $('copyLabel').textContent=pg.need===0?'正在校验已有原图…':pg.skip_total>0?'正在增量复制原图…':'正在复制原图到本机目录…';
+ const stats=[];
+ if(pg.need>0)stats.push('新增 '+pg.copied+' / '+pg.need+' 张');
+ if(pg.skip_total>0)stats.push('跳过已有 '+pg.skipped+' / '+pg.skip_total+' 张');
+ if(pg.need_bytes>0)stats.push(fmtBytes(pg.bytes)+' / '+fmtBytes(pg.need_bytes));
+ if(pg.speed>0)stats.push(fmtBytes(pg.speed)+'/s');
+ const eta=fmtEta(pg.eta);if(eta)stats.push(eta);
+ $('copyStats').textContent=stats.join(' · ');
+ $('copyFile').textContent=pg.current?'当前：'+pg.current:'';
+}
+async function monitor(action){
+ let j=await api('/job');
+ const needsLogin=j.error&&j.message==='请先运行 login 或使用 --once。';
+ if(needsLogin){
+  j.message='尚未连接百度网盘。如果已打开百度授权页，请先完成授权。否则请点击「连接百度网盘」。授权成功后再点「开始选片」。';
+  if(action==='scan')$('login').focus();
+ }
+ $('tip').textContent=j.message||'请选择来源和保存位置';
+ $('stop').hidden=!j.busy;$('scan').disabled=$('login').disabled=j.busy;
+ renderCopyProgress(j.busy?j.progress:null);
+ if(j.busy){setTimeout(()=>monitor(action),250);return}
+ if(j.error&&action!=='initial')alert(j.message);
+ if(action==='login'){checkPan();return}
+ if(!j.active||j.error&&action==='scan')return;
+ session=j.session;appName=j.config.app||'应用名称';
+ if(action==='initial'||action==='resume'){
+  for(let k of ['source','input','output','year'])$(k).value=j.config[k]||'';
+  $(j.config.output==='pan'?'remote':'dest').value=j.config.dest||'';
+  options();
+  if(action==='initial'&&reloadView?.session!==session){$('resume').hidden=false;$('tip').textContent='已恢复上次设置，可以继续选片或修改设置后重新开始。';return}
+ }
+ $('setup').hidden=true;main.hidden=false;$('bar').hidden=false;
+ $('destText').textContent='保存到 '+j.dest;
+ $('scanInfo').textContent=j.message||'';
+ $('cat').length=$('place').length=$('month').length=1;$('filter').value='';
+ foldBurst=true;updateFoldBtn();
+ if(action==='scan')page=1;
+ await load(action==='initial'?reloadView:null);
+}
+let rows=[],state={},filteredRows=[],displayList=[],slice=[],page=Number(localStorage.shiguangPage)||1,current=null,rev=0,chain=Promise.resolve(),timer;
+const status=k=>state[k]?.[0]||'',pick=k=>['pick','error'].includes(status(k)),canCancel=k=>['queued','sending'].includes(status(k)),busy=k=>canCancel(k)||['stopping','commit'].includes(status(k)),editable=k=>status(k)==='done'||!status(k)||pick(k)||canCancel(k);
+const labels={pick:'已选择',done:'✓ 已同步 · 移除',removing:'移除中…',sending:'同步中 · 取消',queued:'排队中 · 取消',stopping:'取消中',commit:'提交中',error:'同步失败'};
+const placeLabel=r=>r.place||'待读取位置';
+const catLabel=r=>r.cat||'其他图片';
+function notice(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4500)}
+async function api(path,opt){let r=await fetch(path,opt);if(!r.ok)throw Error();return r.json()}
+async function apiWithMeta(path){let r=await fetch(path);if(!r.ok)throw Error();return [await r.json(),r.headers.get('X-Meta-Rev')||'']}
+function updateFoldBtn(){
+ $('foldBurst').className=foldBurst?'active':'';
+ $('foldBurst').setAttribute('aria-pressed',String(foldBurst));
+ $('foldBurst').textContent=foldBurst?'✓ 折叠连拍':'展开连拍';
+}
+$('foldBurst').onclick=()=>{foldBurst=!foldBurst;updateFoldBtn();move(1)};
+function unpick(r){
+ const k=r.id;
+ draw();
+ if(status(k)!=='done'||!confirm('取消选中并删除这张目标副本？\n'+$('destText').textContent+' / '+r.name+'\n\n电脑和手机原图保留。再次勾选将重新同步。'))return;
+ const version=state[k][1];state[k]=['removing',''];rev++;draw();
+ chain=chain.then(async()=>{
+  try{
+   const result=await api('/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session,op:'unpick',ids:[k],version})});
+   if(result.problem){state=await api('/state');alert(result.problem)}
+   else{state=result;notice('已移除目标副本，本地原图保留')}
+  }catch{alert('未确认删除结果，请刷新核对。')}
+  finally{rev++;draw()}
+ });
+}
+function edit(op,ids){
+ if(op==='select'){op='auto';ids=ids.filter(k=>!status(k))}
+ if(!ids.length)return;
+ rev++;
+ chain=chain.then(async()=>{state=await api('/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session,op,ids})});if(state.problem){alert(state.problem);location.reload();return}rev++;draw();if(op==='cancel'&&ids.some(k=>['done','commit'].includes(status(k))))notice('部分照片已经提交，无法撤回')}).catch(()=>{notice('未能确认保存，请检查本地服务并刷新');draw()});
+}
+function match(r,f){
+ const k=r.id;
+ if(!f)return true;
+ if(f==='burst')return !!r.burst;
+ if(f==='busy')return busy(k);
+ if(f==='left')return status(k)!=='done';
+ return status(k)===f;
+}
+function facets(){
+ const c=$('cat').value,p=$('place').value,m=$('month').value;
+ const cats=new Map(),places=new Map(),months=new Map();
+ for(const r of rows){
+  const rc=catLabel(r),rp=placeLabel(r),rm=r.day.slice(0,7);
+  if((!p||p===rp)&&(!m||m===rm))cats.set(rc,(cats.get(rc)||0)+1);
+  if((!c||c===rc)&&(!m||m===rm))places.set(rp,(places.get(rp)||0)+1);
+  if((!c||c===rc)&&(!p||p===rp))months.set(rm,(months.get(rm)||0)+1);
+ }
+ function fill(id,counts,current,cmp){
+  const el=$(id);el.length=1;
+  for(const [v,n] of [...counts].sort(cmp)){
+   const text=id==='month'?v.replace('-',' 年 ')+' 月':v;
+   el.add(new Option(text+' · '+n,v));
+  }
+  if(current&&!counts.has(current))el.add(new Option(current+' · 0',current));
+  el.value=current;
+ }
+ fill('cat',cats,c,([a],[b])=>(catOrder[a]||9)-(catOrder[b]||9)||a.localeCompare(b,'zh-CN'));
+ fill('place',places,p,([a,na],[b,nb])=>{
+  const rank=x=>x==='无定位'?2:x==='待读取位置'?3:x.startsWith('有定位')?1:0;
+  return rank(a)-rank(b)||(nb-na)||a.localeCompare(b,'zh-CN');
+ });
+ fill('month',months,m,([a],[b])=>a.localeCompare(b,'zh-CN'));
+}
+function buildDisplayList(items){
+ if(!foldBurst)return items.map(r=>({type:'single',key:r.id,row:r}));
+ const out=[],byBurst=new Map();
+ for(const r of items){
+  if(r.burst){
+   let g=byBurst.get(r.burst);
+   if(!g){g={type:'burst',key:'burst:'+r.burst,id:r.burst,items:[]};byBurst.set(r.burst,g);out.push(g)}
+   g.items.push(r);
+  }else{
+   out.push({type:'single',key:r.id,row:r});
+  }
+ }
+ return out.map(entry=>entry.type==='burst'&&entry.items.length===1?{type:'single',key:entry.items[0].id,row:entry.items[0]}:entry);
+}
+function makeTagPill(text,cls=''){
+ const sp=document.createElement('span');sp.className='pill'+(cls?' '+cls:'');sp.textContent=text;return sp;
+}
+function makePhotoCard(r,{inBurst=false,indexInBurst=0}={}){
+ const el=document.createElement('article');
+ el.className='card';
+ const pic=document.createElement('button');pic.className='pic';pic.setAttribute('aria-label','放大查看');
+ const img=document.createElement('img');img.alt=r.name;img.src='/t/'+r.id;
+ img.onerror=()=>{img.alt='读取失败，请检查手机连接或解锁后重新扫描'};
+ pic.append(img);
+ el.style.setProperty('--photo','url(/t/'+r.id+')');
+ pic.onclick=()=>show(r,inBurst?burstItems(activeBurstId):filteredRows);
+ const meta=document.createElement('label');meta.className='meta';
+ const box=document.createElement('input');box.type='checkbox';box.setAttribute('aria-label','选择照片');
+ box.onchange=ev=>status(r.id)==='done'?unpick(r):edit(ev.target.checked?'select':canCancel(r.id)?'cancel':'remove',[r.id]);
+ const dtText=document.createTextNode(inBurst?r.clock:(r.day+' '+r.clock));
+ const sz=document.createElement('span');sz.textContent=(r.size/1e6).toFixed(1)+' MB';
+ meta.append(box,dtText,sz);
+ const tags=document.createElement('div');tags.className='tags';
+ if(!inBurst){
+  const c=catLabel(r);tags.append(makeTagPill(c,catClass[c]||''));
+  if(r.place)tags.append(makeTagPill(r.place));
+  if(r.camera)tags.append(makeTagPill(r.camera));
+  if(r.burst)tags.append(makeTagPill('连拍 '+r.burst_index+'/'+r.burst_size));
+ }else{
+  tags.append(makeTagPill('#'+indexInBurst));
+  if(r.burst_best)tags.append(makeTagPill('★ 推荐 · 更清晰','rec'));
+  if(r.w&&r.h)tags.append(makeTagPill(r.w+'×'+r.h));
+  if(r.camera)tags.append(makeTagPill(r.camera));
+ }
+ const badge=document.createElement('button');badge.className='badge';badge.disabled=true;
+ el.append(pic,meta,tags,badge);
+ if(inBurst&&r.burst_best){
+  const rec=document.createElement('div');rec.className='rec-pill';rec.textContent='★ 推荐';el.append(rec);
+ }
+ el._row=r;el._box=box;el._badge=badge;
+ return el;
+}
+function syncPhotoCard(el){
+ const r=el._row,k=r.id,s=status(k),box=el._box,tag=el._badge;
+ el.className='card'+(pick(k)?' chosen':'');
+ box.disabled=!editable(k);box.checked=!!s;
+ tag.disabled=!canCancel(k)&&s!=='done';
+ tag.onclick=()=>s==='done'?unpick(r):edit('cancel',[k]);
+ tag.hidden=!s;tag.className='badge '+s;
+ tag.textContent=s==='error'?state[k][1]+' · 取消后重选可重试':labels[s]||'';
+}
+function makeBurstCard(entry){
+ const items=entry.items;
+ const cover=items.find(x=>status(x.id)==='done')||items.find(x=>x.burst_best)||items[0];
+ const el=document.createElement('article');el.className='card burst-card';
+ const pic=document.createElement('button');pic.className='pic';pic.setAttribute('aria-label','展开连拍组选片');
+ const img=document.createElement('img');img.alt=cover.name;img.src='/t/'+cover.id;
+ img.onerror=()=>{img.alt='读取失败，请检查手机连接或解锁后重新扫描'};
+ pic.append(img);
+ el.style.setProperty('--photo','url(/t/'+cover.id+')');
+ const pill=document.createElement('div');pill.className='burst-pill';pill.textContent='连拍 '+items.length+' 张';
+ const bar=document.createElement('div');bar.className='burst-meta';
+ const timeEl=document.createElement('span');timeEl.textContent=items[0].day+' '+items[0].clock;
+ const act=document.createElement('span');act.className='burst-action';
+ bar.append(timeEl,act);
+ const tags=document.createElement('div');tags.className='tags';
+ const c=catLabel(cover);tags.append(makeTagPill(c,catClass[c]||''));
+ if(cover.place)tags.append(makeTagPill(cover.place));
+ tags.append(makeTagPill('点开对比挑片'));
+ const open=()=>openBurst(entry.id);
+ pic.onclick=open;bar.onclick=open;
+ el.append(pic,pill,bar,tags);
+ el._entry=entry;el._act=act;el._img=img;
+ return el;
+}
+function syncBurstCard(el){
+ const items=el._entry.items;
+ const doneN=items.filter(x=>status(x.id)==='done').length;
+ const selN=items.filter(x=>!!status(x.id)).length;
+ const busyN=items.filter(x=>busy(x.id)).length;
+ el._act.className='burst-action'+(doneN?' has-done':'');
+ if(busyN)el._act.textContent='同步中 '+busyN+' / '+items.length+' · 点开查看';
+ else if(doneN)el._act.textContent='✓ 已同步 '+doneN+' / '+items.length+' · 点开修改';
+ else if(selN)el._act.textContent='已选 '+selN+' / '+items.length+' · 点开查看';
+ else el._act.textContent='点开挑片 →';
+ el.className='card burst-card'+(selN?' chosen':'');
+}
+function burstItems(bid){return rows.filter(r=>r.burst===bid)}
+function openBurst(bid){
+ activeBurstId=bid;
+ drawBurst(true);
+ if(!burstDlg.open)burstDlg.showModal();
+}
+function drawBurst(rebuild=false){
+ if(!activeBurstId)return;
+ const items=burstItems(activeBurstId);
+ if(!items.length){burstDlg.close();return}
+ const doneN=items.filter(x=>status(x.id)==='done').length;
+ const selN=items.filter(x=>!!status(x.id)).length;
+ $('burstTitle').textContent='连拍挑片 · 共 '+items.length+' 张'+(doneN?'（已同步 '+doneN+' 张）':selN?'（已选 '+selN+' 张）':'');
+ const t0=items[0].day+' '+items[0].clock, t1=items[items.length-1].clock;
+ $('burstSub').textContent=[t0+(t1!==items[0].clock?' ~ '+t1:''),catLabel(items[0]),items[0].place||''].filter(Boolean).join(' · ');
+ const bgrid=$('burstGrid');
+ const key=metaRev+'|'+items.map(r=>r.id).join();
+ if(rebuild||bgrid.dataset.key!==key){
+  bgrid.dataset.key=key;bgrid.replaceChildren();
+  items.forEach((r,idx)=>bgrid.append(makePhotoCard(r,{inBurst:true,indexInBurst:idx+1})));
+ }
+ [...bgrid.children].forEach(syncPhotoCard);
+ const best=items.find(x=>x.burst_best)||items[0];
+ $('burstPickBest').disabled=!!status(best.id);
+ $('burstPickAll').disabled=items.every(x=>!!status(x.id));
+}
+$('burstClose').onclick=()=>burstDlg.close();
+burstDlg.onclose=()=>{activeBurstId=null};
+$('burstPickBest').onclick=()=>{
+ const items=burstItems(activeBurstId);
+ const best=items.find(x=>x.burst_best)||items[0];
+ if(best&&!status(best.id))edit('select',[best.id]);
+};
+$('burstPickAll').onclick=()=>{
+ const ids=burstItems(activeBurstId).map(r=>r.id).filter(k=>!status(k));
+ if(ids.length)edit('select',ids);
+};
+function draw(){
+ let ids=Object.keys(state),n=ids.length,b=ids.filter(busy).length,d=ids.filter(k=>status(k)==='done').length,e=ids.filter(k=>status(k)==='error').length;
+ const num=ids.filter(canCancel).length;
+ $('cancelAll').disabled=!num;
+ $('cancelAll').textContent='取消全部同步（'+num+'）';
+ $('cancelAll').title=num?'取消跨页排队和传输中的照片，已同步的不受影响':'当前没有可取消的任务，已同步照片不会被删除';
+ $('count').textContent=n;$('uploaded').textContent=d;
+ $('progress').textContent=[b?'同步中 '+b:'',e?'失败 '+e:''].filter(Boolean).join(' · ');
+ filteredRows=rows.filter(r=>(!$('cat').value||catLabel(r)===$('cat').value)&&(!$('place').value||placeLabel(r)===$('place').value)&&r.day.startsWith($('month').value)&&match(r,$('filter').value));
+ displayList=buildDisplayList(filteredRows);
+ let max=Math.max(1,Math.ceil(displayList.length/6));page=Math.max(1,Math.min(page,max));
+ rememberView();
+ if(!$('cat').value&&!$('place').value&&!$('month').value&&!$('filter').value)localStorage.shiguangPage=page;
+ slice=displayList.slice((page-1)*6,page*6);
+ const burstGroups=displayList.filter(x=>x.type==='burst').length;
+ $('total').textContent=filteredRows.length.toLocaleString()+' 张'+(burstGroups?'（折叠为 '+displayList.length.toLocaleString()+' 项，含 '+burstGroups+' 组连拍）':'')+' · 勾选后 3 秒同步';
+ $('page').max=max;if(document.activeElement!==$('page'))$('page').value=page;
+ $('pages').textContent='/ '+max+' 页';$('prev').disabled=page===1;$('next').disabled=page===max;
+ $('empty').hidden=!!slice.length;
+ let avail=slice.filter(x=>x.type==='single'&&!status(x.row.id));$('all').disabled=!avail.length;$('all').textContent='全选本页';
+ let key=metaRev+'|'+slice.map(x=>x.type==='burst'?x.key+':'+x.items.length:x.key).join();
+ if(grid.dataset.key!==key){
+  grid.dataset.key=key;grid.replaceChildren();
+  for(let entry of slice){
+   grid.append(entry.type==='burst'?makeBurstCard(entry):makePhotoCard(entry.row));
+  }
+ }
+ slice.forEach((entry,i)=>{
+  const el=grid.children[i];
+  if(entry.type==='burst')syncBurstCard(el);else syncPhotoCard(el);
+ });
+ if(burstDlg.open)drawBurst();
+ if(dlg.open)updateViewer();
+}
+function move(p){page=p;draw();$('page').value=page;window.scrollTo(0,0)}
+function show(r,pool){
+ if(!r)return;
+ current=r;viewerPool=pool||filteredRows;
+ $('large').className='';$('big').src='/o/'+r.id;
+ const parts=[r.name,(r.size/1e6).toFixed(1)+' MB',catLabel(r),r.place||'',r.camera||''].filter(Boolean);
+ $('filename').textContent=parts.join(' · ');
+ if(!dlg.open)dlg.showModal();
+ updateViewer();
+}
+function updateViewer(){
+ let k=current.id,i=viewerPool.indexOf(current);
+ $('back').disabled=i<=0;$('forward').disabled=i<0||i===viewerPool.length-1;
+ $('toggle').disabled=!editable(k);
+ $('toggle').textContent=status(k)==='done'?'移除目标副本':canCancel(k)?'取消同步':pick(k)?'取消选择':labels[status(k)]||'选中并同步';
+}
+function step(n){
+ let i=viewerPool.indexOf(current)+n;
+ if(i>=0&&viewerPool[i]){
+  if(!burstDlg.open){
+   const target=viewerPool[i];
+   const di=displayList.findIndex(x=>x.type==='single'?x.row===target:x.items.includes(target));
+   if(di>=0){page=Math.floor(di/6)+1;draw()}
+  }
+  show(viewerPool[i],viewerPool);
+ }
+}
+$('close').onclick=()=>dlg.close();dlg.onclose=()=>{$('big').removeAttribute('src');current=null};
+$('big').onclick=()=>$('large').classList.toggle('zoom');$('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1);
+$('toggle').onclick=()=>status(current.id)==='done'?unpick(current):edit(canCancel(current.id)?'cancel':pick(current.id)?'remove':'select',[current.id]);
+$('cancelAll').onclick=()=>{let ids=Object.keys(state).filter(canCancel);if(ids.length&&confirm('取消所有页面中 '+ids.length+' 张排队和传输中的照片？已提交或已同步的照片不受影响。'))edit('cancel',ids)};
+$('all').onclick=()=>edit('select',slice.filter(x=>x.type==='single').map(x=>x.row.id).filter(k=>!status(k)));
+$('cat').onchange=$('place').onchange=$('month').onchange=()=>{facets();move(1)};
+$('filter').onchange=()=>move(1);$('prev').onclick=()=>move(page-1);$('next').onclick=()=>move(page+1);
+$('page').onchange=()=>move(Math.floor(Number($('page').value))||1);$('page').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+document.onkeydown=e=>{if($('picker').open)return;if(['INPUT','SELECT'].includes(e.target.tagName))return;if(burstDlg.open&&!dlg.open)return;let n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(n)dlg.open?step(n):move(page+n)};
+async function refreshCatalog(){
+ const [a,mrev]=await apiWithMeta('/catalog');
+ metaRev=mrev;rows=a;facets();draw();
+}
+async function poll(w){
+ if(w!==watch)return;
+ await chain;let id=++rev;
+ try{
+  const [data,mrev]=await apiWithMeta('/state');
+  if(id===rev){
+   if(mrev&&mrev!==metaRev){await refreshCatalog()}
+   if(JSON.stringify(data)!==JSON.stringify(state)){state=data;draw()}
+  }
+ }catch{notice('本地服务断开，请重新打开选片程序')}
+ setTimeout(()=>poll(w),Object.keys(state).some(busy)?450:1500);
+}
+function load(saved){
+ grid.dataset.key='reset';
+ return Promise.all([apiWithMeta('/catalog'),api('/state')]).then(([[a,mrev],s])=>{
+  rows=a;metaRev=mrev;state=s;
+  const focus=rows.findIndex(r=>location.hash==='#photo-'+r.id);
+  if(focus>=0)page=Math.floor(focus/6)+1;
+  facets();
+  if(saved&&saved.session===session){
+   for(const k of controls)$(k).value=saved.values[k]||'';
+   if(typeof saved.foldBurst==='boolean'){foldBurst=saved.foldBurst;updateFoldBtn()}
+   facets();page=saved.page;
+  }
+  draw();poll(++watch);
+ }).catch(()=>notice('加载失败，请重新打开本地选片程序'));
+}
+options();monitor('initial');
+</script></html>
