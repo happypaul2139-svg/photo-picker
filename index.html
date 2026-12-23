@@ -23,7 +23,7 @@
 <section><em>01</em><h2>从哪里读取</h2>
 <select id="input" aria-label="照片来源"><option value="folder">电脑照片目录</option><option value="iphone">iPhone · USB 直读</option><option value="icopy">iPhone · 先复制全部原图</option><option value="usb">安卓手机 · USB 直读</option><option value="copy">安卓手机 · 先复制全部原图</option></select>
 <div class="field" id="sourceLine"><input id="source" placeholder="选择原图所在文件夹"><button data-for="source">浏览</button></div>
-<div class="field" id="archiveLine" hidden><input id="archive" placeholder="原图存放目录（支持断点续拷与增量导入）"><button data-for="archive">浏览</button></div><p id="ioshelp" hidden>用数据线连接一台 iPhone，解锁并信任电脑。建议在照片设置中选择「保留原片」。支持 HEIC 和实况照片的静态图，不含视频。<br>请先下载 iCloud 中的原片。推荐「先复制全部原图」，后续重插可增量导入并拔线选片。</p><p id="usbhelp" hidden>安装 ADB，连接一台安卓手机，解锁并允许 USB 调试。推荐「先复制全部原图」，支持断点续拷与增量导入。</p>
+<div class="field" id="archiveLine" hidden><input id="archive" placeholder="原图存放目录（支持断点续拷与增量导入）"><button data-for="archive">浏览</button></div><p id="ioshelp" hidden>用数据线连接一台 iPhone，解锁并信任电脑。建议在照片设置中选择「保留原片」。支持 HEIC 和实况照片的静态图，不含视频。<br>请先下载 iCloud 中的原片。直读期间保持手机连接。</p><p id="usbhelp" hidden>安装 ADB，连接一台安卓手机，解锁并允许 USB 调试。浏览或同步时保持连接。</p>
 <input id="year" type="number" placeholder="年份（留空查看全部）" min="1900" max="2100">
 <p>自动根据原始图片 EXIF 与文件信息区分相机实拍、截图与网络图片，离线匹配拍摄地域并折叠连拍。</p>
 </section>
