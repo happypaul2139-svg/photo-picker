@@ -484,7 +484,8 @@ def copy_album(cfg, rows, folder):
     if not folder.strip():
         raise save.Stop('请选择手机原图保存目录。')
     root = Path(folder).expanduser().resolve()
-    if root == P or P in root.parents:
+    cache_root = P.expanduser().resolve()
+    if root == cache_root or cache_root in root.parents:
         raise save.Stop('请勿使用程序缓存目录。')
     if cfg['output'] == 'local':
         target = Path(cfg['dest'])
@@ -1089,9 +1090,10 @@ def run(op, o):
                 cfg['app'] = oauth.session('get')['app']
             else:
                 target = Path(cfg['dest']).expanduser().resolve()
+                cache_root = P.expanduser().resolve()
                 if cfg['input'] == 'folder' and (target == root or root in target.parents or target in root.parents):
                     raise save.Stop('来源和保存目录需要相互独立。')
-                if target == P or P in target.parents:
+                if target == cache_root or cache_root in target.parents:
                     raise save.Stop('请选择缓存目录以外的位置。')
                 target.mkdir(parents=True, exist_ok=True)
                 cfg['dest'] = str(target)

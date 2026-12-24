@@ -50,6 +50,12 @@ mkdir -p "$STAGE"
 cp -R "dist/拾光相册助手.app" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 
-hdiutil create -volname "拾光相册助手" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+for attempt in 1 2 3; do
+  if hdiutil create -volname "拾光相册助手" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null; then
+    break
+  fi
+  [ "$attempt" -eq 3 ] && exit 1
+  sleep 3
+done
 rm -rf "$STAGE"
 ls -lh "$DMG"
